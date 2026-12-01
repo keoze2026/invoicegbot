@@ -24,7 +24,17 @@ const {
   CAPITALIST_CURRENCY_DISPLAY,
   CAPITALIST_DEFAULT_DESCRIPTION = 'New Invoice',
   CAPITALIST_API_URL = 'https://api.capitalist.net',
+  ORDER_PREFIX,
 } = process.env;
+
+// Order numbers are PREFIX-YYMMDD-NNN. Anything else creating orders on the same Capitalist
+// merchant (another bot, or a local dev copy) has its own counter, so it needs a different
+// prefix or Capitalist rejects the clash ("an order with this number already exists").
+// Default: INV under pm2 (ecosystem.config.js sets NODE_ENV=production), DEV everywhere else.
+const orderPrefix = ORDER_PREFIX || (process.env.NODE_ENV === 'production' ? 'INV' : 'DEV');
+if (!/^[A-Za-z0-9]{1,10}$/.test(orderPrefix)) {
+  throw new Error('ORDER_PREFIX must be 1-10 letters or digits');
+}
 
 const adminIds = new Set(
   TELEGRAM_ADMIN_IDS.split(',')
@@ -380,7 +390,7 @@ async function createInvoice(
   description: string,
   extra: Fields = {},
 ): Promise<CapitalistOrder> {
-  const orderNumber = generateOrderNumber();
+  const orderNumber = generateOrderNumber(orderPrefix);
   const fields: Fields = {
     order: orderNumber,
     amount: formatAmountDisplay(amount),
@@ -499,6 +509,7 @@ log.info('bot.starting', {
   node: process.version,
   merchant: merchantId,
   currencies: currencies.join(','),
+  order_prefix: orderPrefix,
   admins: adminIds.size,
   logs: LOG_DIR,
 });

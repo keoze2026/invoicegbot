@@ -5,10 +5,10 @@ import { join } from 'path';
 // logs/YYYY-MM-DD.log in the project root.
 //
 // Line format — one event per line, fields as key=value so they're easy to grep:
-//   2026-12-01 09:03:22 EST INFO  invoice.created order=261201-004 amount=25.5 currency=USDTt ...
+//   2026-12-01 09:03:22 EST INFO  invoice.created order=INV-261201-004 amount=25.5 currency=USDTt ...
 //
-// Days follow America/New_York, the same calendar the order numbers (YYMMDD-NNN)
-// use, so every invoice numbered 261201-xxx is in logs/2026-12-01.log.
+// Days follow America/New_York, the same calendar the order numbers (PREFIX-YYMMDD-NNN)
+// use, so every invoice numbered INV-261201-xxx is in logs/2026-12-01.log.
 
 export const LOG_DIR = join(__dirname, '..', 'logs');
 const TIME_ZONE = 'America/New_York';

@@ -14,7 +14,8 @@ export interface CreateOrderInput {
   amount: number;
   currency: string;
   description: string;
-  number?: string;
+  /** Unique per merchant; see generateOrderNumber(). */
+  number: string;
   optEmail?: string;
   optClientId?: string;
 }
@@ -75,7 +76,7 @@ export class CapitalistClient {
   async createOrder(input: CreateOrderInput): Promise<CapitalistOrder> {
     const payload: Record<string, string | number> = {
       merchantid: this.merchantId,
-      number: input.number ?? generateOrderNumber(),
+      number: input.number,
       amount: formatAmount(input.amount),
       currency: input.currency,
       description: input.description,
@@ -125,7 +126,9 @@ function formatAmount(amount: number): string {
     .replace(/\.?0+$/, '');
 }
 
-// Daily-resetting sequential order numbers in the format YYMMDD-NNN (e.g. 260609-001).
+// Daily-resetting sequential order numbers in the format PREFIX-YYMMDD-NNN (e.g. INV-260609-001).
+// Capitalist rejects a number already used on the merchant, and other bots or a local dev
+// copy may share this merchant with their own counters, so each needs a distinct prefix.
 // The counter persists across restarts via a JSON file in the project root.
 const COUNTER_FILE = join(__dirname, '..', 'order-counter.json');
 
@@ -172,12 +175,12 @@ function todayYYMMDD(): string {
   return `${get('year')}${get('month')}${get('day')}`;
 }
 
-export function generateOrderNumber(): string {
+export function generateOrderNumber(prefix: string): string {
   const today = todayYYMMDD();
   if (counterState.date !== today) {
     counterState = { date: today, count: 0 };
   }
   counterState.count += 1;
   saveCounter(counterState);
-  return `${today}-${counterState.count.toString().padStart(3, '0')}`;
+  return `${prefix}-${today}-${counterState.count.toString().padStart(3, '0')}`;
 }
