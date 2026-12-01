@@ -4,7 +4,7 @@
 # from GitHub over outbound HTTPS (Hostinger drops inbound SSH from GitHub's runners).
 #
 # Installed OUTSIDE the repo so `git reset` can't overwrite it mid-run:
-#   install -m 755 /root/invoicegbot/scripts/invoicegbot-auto-deploy.sh /usr/local/bin/
+#   install -m 755 /root/invoicegbot/invoicegbot/scripts/invoicegbot-auto-deploy.sh /usr/local/bin/
 # Re-run that line after changing this file; edits here don't apply until you do.
 #
 # If deploy.sh fails, the previous commit is redeployed, and the failed commit is not
@@ -12,7 +12,7 @@
 set -uo pipefail
 export PATH="${PATH:-}:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"   # cron's PATH is minimal
 
-REPO="${REPO:-/root/invoicegbot}"
+REPO="${REPO:-/root/invoicegbot/invoicegbot}"   # the git checkout (holds deploy.sh)
 BRANCH=main
 LOG="${LOG:-/var/log/invoicegbot-auto-deploy.log}"
 LOCK="${LOCK:-/run/invoicegbot-auto-deploy.lock}"
