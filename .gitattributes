@@ -1,0 +1,2 @@
+# Normalize line endings across platforms (scripts run on the Linux VPS)
+* text=auto eol=lf

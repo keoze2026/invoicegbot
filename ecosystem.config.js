@@ -7,9 +7,10 @@
 //   pm2 start ecosystem.config.js
 //   pm2 save
 //
-// After a code change (from ~/invoicegbot):
-//   git pull && npm ci && npm run build
-//   pm2 restart invoice_Gbot
+// After a code change: pushing to main deploys automatically within about a minute
+// (cron on the VPS -> /usr/local/bin/invoicegbot-auto-deploy.sh -> deploy.sh).
+// To deploy by hand on the VPS:
+//   git pull && bash deploy.sh
 //
 // After editing this file:
 //   pm2 delete invoice_Gbot && pm2 start ecosystem.config.js && pm2 save
