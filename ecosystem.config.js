@@ -2,7 +2,7 @@
 //
 // First deploy on the VPS:
 //   git clone https://github.com/keoze2026/invoicegbot.git && cd invoicegbot
-//   (create .env)
+//   cp .env.example .env   (then fill in the values)
 //   npm ci && npm run build
 //   pm2 start ecosystem.config.js
 //   pm2 save
